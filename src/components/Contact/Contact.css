@@ -1,0 +1,40 @@
+/* ============================================================
+   CONTACT SECTION — Matching demo.html
+   ============================================================ */
+
+.contact {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
+}
+
+.contact.contact--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact h2 {
+  font: 800 clamp(62px, 10vw, 150px) / 0.82 "Azeret Mono", monospace;
+  letter-spacing: -0.08em;
+  margin: 0 0 65px;
+  text-transform: uppercase;
+}
+
+.contact-links {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  font: 600 12px "Azeret Mono", monospace;
+}
+
+.contact-links a {
+  transition: color 0.2s ease;
+}
+
+.contact-links a:hover {
+  color: var(--cyan);
+}

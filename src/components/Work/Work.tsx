@@ -2,61 +2,36 @@ import { useEffect, useRef } from 'react'
 import './Work.css'
 
 interface Project {
-  id: string
-  number: string
+  num: string
+  name: string
   title: string
-  tagline: string
-  description: string
-  image: string
-  category: string
-  stack: string
-  linkText: string
-  linkUrl: string
-  layout: 'wide' | 'offset' | 'accent'
+  desc: string
+  tags: string
+  artClass: string
+  artLabel: string
+  imageSrc?: string
 }
 
 const projects: Project[] = [
   {
-    id: 'walyt',
-    number: '01',
+    num: '01',
+    name: 'WALYT',
     title: 'WALYT',
-    tagline: 'Personal finance, without the friction.',
-    description:
-      'Full-stack financial tracking suite featuring intelligent expense categorization, multi-currency accounting, and real-time cashflow analytics.',
-    image: '/walyt.jpg',
-    category: 'FINANCE / AI / SAAS',
-    stack: 'NEXT.JS / TYPESCRIPT / SUPABASE',
-    linkText: 'VIEW CASE STUDY →',
-    linkUrl: '#walyt',
-    layout: 'wide',
+    desc: 'Personal finance, without the friction.',
+    tags: 'Finance / AI / SaaS',
+    artClass: 'walyt',
+    artLabel: 'PRODUCT INTERFACE / WALYT',
+    imageSrc: '/walyt.jpg',
   },
   {
-    id: 'sif',
-    number: '02',
+    num: '02',
+    name: 'SIF',
     title: 'SIF',
-    tagline: 'Enterprise software for complex operations.',
-    description:
-      'Distributed operational control center for server fleet telemetry, automated node pipeline execution, and high-volume audit logging.',
-    image: '/sif.jpg',
-    category: 'ENTERPRISE / SAAS',
-    stack: 'NEXT.JS / NODE.JS / POSTGRESQL',
-    linkText: 'VIEW PROJECT →',
-    linkUrl: '#sif',
-    layout: 'offset',
-  },
-  {
-    id: 'pulse',
-    number: '03',
-    title: 'PULSE',
-    tagline: 'High-throughput API gateway & event pipeline.',
-    description:
-      'Sub-millisecond routing engine processing 14M+ events/hr with automated circuit breaking, real-time health telemetry, and zero-downtime deploys.',
-    image: '/pulse.jpg',
-    category: 'SYSTEMS / INFRASTRUCTURE',
-    stack: 'PYTHON / FASTAPI / REDIS / DOCKER',
-    linkText: 'VIEW REPO ↗',
-    linkUrl: '#pulse',
-    layout: 'accent',
+    desc: 'Enterprise software for complex operations.',
+    tags: 'Enterprise / SaaS',
+    artClass: 'sif',
+    artLabel: 'SYSTEM INTERFACE / SIF',
+    imageSrc: '/sif.jpg',
   },
 ]
 
@@ -68,155 +43,67 @@ export default function Work() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('work-card--visible')
+            entry.target.classList.add('work--visible')
           }
         })
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     )
 
-    const cards = sectionRef.current?.querySelectorAll('.work-card')
-    cards?.forEach((card) => observer.observe(card))
+    const items = sectionRef.current?.querySelectorAll('.work')
+    items?.forEach((item) => observer.observe(item))
 
     return () => observer.disconnect()
   }, [])
 
   return (
-    <section className="work" id="work" ref={sectionRef} aria-label="Selected Work">
-      <div className="work__inner">
-        {/* --- SECTION HEADER --- */}
-        <header className="work__header">
-          <div className="work__header-meta">
-            <span className="work__section-num">01</span>
-            <span className="work__section-tag">// SELECTED WORK</span>
-          </div>
-          <h2 className="work__title">FEATURED PROJECTS</h2>
-        </header>
+    <section id="work" ref={sectionRef}>
+      <div className="section-head">
+        <div className="section-title">SELECTED WORK</div>
+        <div className="section-index mono">02 / 04</div>
+      </div>
 
-        {/* --- PROJECTS LIST --- */}
-        <div className="work__list">
-          {projects.map((project) => (
-            <article
-              key={project.id}
-              className={`work-card work-card--${project.layout}`}
-              id={`project-${project.id}`}
-            >
-              {/* LAYOUT A: WIDE (FULL WIDTH EDITORIAL FRAME) */}
-              {project.layout === 'wide' && (
-                <div className="work-card__content work-card__content--wide">
-                  <div className="work-card__top">
-                    <div className="work-card__header-line">
-                      <span className="work-card__num">{project.number}</span>
-                      <span className="work-card__category">{project.category}</span>
-                    </div>
-                    <h3 className="work-card__title">{project.title}</h3>
-                    <p className="work-card__tagline">{project.tagline}</p>
-                  </div>
-
-                  <div className="work-card__image-container">
-                    <img
-                      src={project.image}
-                      alt={`${project.title} screenshot — ${project.tagline}`}
-                      className="work-card__image"
-                      loading="lazy"
-                    />
-                    <div className="work-card__image-overlay"></div>
-                  </div>
-
-                  <div className="work-card__footer">
-                    <p className="work-card__desc">{project.description}</p>
-                    <div className="work-card__bottom-meta">
-                      <span className="work-card__stack">{project.stack}</span>
-                      <a href={project.linkUrl} className="work-card__link">
-                        {project.linkText}
-                      </a>
-                    </div>
-                  </div>
+      <div className="works">
+        {projects.map((project) => (
+          <article key={project.title} className="work">
+            <div className="work-num mono">
+              <span className="work-num-cyan">{project.num}</span> / {project.name}
+            </div>
+            <div className="work-body">
+              <div className="work-top">
+                <h2>{project.title}</h2>
+                <div className="work-desc">
+                  {project.desc}
+                  <br />
+                  <br />
+                  {project.tags}
                 </div>
-              )}
+              </div>
 
-              {/* LAYOUT B: OFFSET (MAGAZINE SPREAD) */}
-              {project.layout === 'offset' && (
-                <div className="work-card__content work-card__content--offset">
-                  <div className="work-card__info-col">
-                    <div className="work-card__num">{project.number}</div>
-                    <h3 className="work-card__title">{project.title}</h3>
-                    <p className="work-card__tagline">{project.tagline}</p>
-                    <p className="work-card__desc">{project.description}</p>
-                    <div className="work-card__meta-group">
-                      <span className="work-card__category">{project.category}</span>
-                      <span className="work-card__stack">{project.stack}</span>
-                    </div>
-                    <a href={project.linkUrl} className="work-card__link">
-                      {project.linkText}
-                    </a>
-                  </div>
-
-                  <div className="work-card__visual-col">
-                    <div className="work-card__image-container">
-                      <img
-                        src={project.image}
-                        alt={`${project.title} screenshot — ${project.tagline}`}
-                        className="work-card__image"
-                        loading="lazy"
-                      />
+              <div className={`project-art ${project.artClass}`}>
+                {project.imageSrc ? (
+                  <img
+                    src={project.imageSrc}
+                    alt={`${project.title} — ${project.desc}`}
+                    className="project-art-img"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="mock">
+                    <div className="bar"></div>
+                    <div className="rows">
+                      <div className="row"></div>
+                      <div className="row"></div>
+                      <div className="row"></div>
+                      <div className="row"></div>
                     </div>
                   </div>
-                </div>
-              )}
-
-              {/* LAYOUT C: ACCENT (EDITORIAL CYAN / MAGENTA PANEL INTERVENTION) */}
-              {project.layout === 'accent' && (
-                <div className="work-card__content work-card__content--accent">
-                  <div className="work-card__accent-banner">
-                    <div className="work-card__accent-header">
-                      <span className="work-card__num work-card__num--accent">
-                        {project.number}
-                      </span>
-                      <span className="work-card__category work-card__category--accent">
-                        {project.category}
-                      </span>
-                    </div>
-
-                    <div className="work-card__accent-body">
-                      <h3 className="work-card__title work-card__title--accent">
-                        {project.title}
-                      </h3>
-                      <p className="work-card__tagline work-card__tagline--accent">
-                        {project.tagline}
-                      </p>
-                    </div>
-
-                    <div className="work-card__accent-visual">
-                      <div className="work-card__image-container work-card__image-container--accent">
-                        <img
-                          src={project.image}
-                          alt={`${project.title} screenshot — ${project.tagline}`}
-                          className="work-card__image"
-                          loading="lazy"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="work-card__accent-footer">
-                      <p className="work-card__desc work-card__desc--accent">
-                        {project.description}
-                      </p>
-                      <div className="work-card__accent-meta">
-                        <span className="work-card__stack work-card__stack--accent">
-                          {project.stack}
-                        </span>
-                        <a href={project.linkUrl} className="work-card__link work-card__link--accent">
-                          {project.linkText}
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
+                )}
+                <div className="art-label mono">{project.artLabel}</div>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )

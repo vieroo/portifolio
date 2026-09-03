@@ -1,0 +1,42 @@
+/* ============================================================
+   ENGINEERING SECTION — Matching demo.html
+   ============================================================ */
+
+.engineering {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
+}
+
+section.engineering--visible .engineering {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.manifesto {
+  font: 800 clamp(50px, 7vw, 105px) / 0.88 "Azeret Mono", monospace;
+  letter-spacing: -0.07em;
+}
+
+.terminal {
+  border: 1px solid #333;
+  padding: 28px;
+  font: 500 13px / 1.9 "Azeret Mono", monospace;
+  min-height: 270px;
+  background: #090909;
+}
+
+.terminal .prompt {
+  color: var(--cyan);
+}
+
+@media (max-width: 850px) {
+  .engineering {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}

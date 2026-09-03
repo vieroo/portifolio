@@ -1,0 +1,59 @@
+/* ============================================================
+   STACK SECTION — Matching demo.html
+   ============================================================ */
+
+.stack {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
+}
+
+section.stack--visible .stack {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stack-col {
+  padding: 22px 18px 0 0;
+  border-right: 1px solid var(--line);
+  min-height: 250px;
+}
+
+.stack-col:last-child {
+  border-right: 0;
+  padding-left: 18px;
+}
+
+.stack-col h3 {
+  font: 600 11px "Azeret Mono", monospace;
+  color: var(--muted);
+  margin: 0 0 30px;
+}
+
+.stack-col p {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 8px 0;
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 850px) {
+  .stack {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stack-col:nth-child(2) {
+    padding-left: 18px;
+    border-right: 0;
+  }
+  .stack-col:nth-child(3) {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .stack-col:nth-child(4) {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+}

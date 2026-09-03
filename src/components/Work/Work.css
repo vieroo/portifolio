@@ -1,375 +1,169 @@
 /* ============================================================
-   WORK SECTION — Editorial Brutalist Projects
+   WORK SECTION — Matching demo.html exactly
    ============================================================ */
 
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-bottom: 65px;
+}
+
+.section-title {
+  font: 700 clamp(34px, 5vw, 70px) / 0.9 "Azeret Mono", monospace;
+  letter-spacing: -0.06em;
+}
+
+.section-index {
+  font: 500 11px "Azeret Mono", monospace;
+  color: var(--muted);
+}
+
+.works {
+  display: grid;
+  gap: 120px;
+}
+
 .work {
-  position: relative;
-  padding: var(--space-5xl) var(--space-lg);
-  background-color: var(--color-carbon);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.work__inner {
-  max-width: var(--max-width);
-  margin: 0 auto;
-}
-
-/* ---- SECTION HEADER ---- */
-
-.work__header {
-  margin-bottom: var(--space-4xl);
-}
-
-.work__header-meta {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-md);
-  margin-bottom: var(--space-xs);
-}
-
-.work__section-num {
-  font-family: var(--font-mono);
-  font-size: var(--text-heading);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--color-voltage-cyan);
-}
-
-.work__section-tag {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.work__title {
-  font-family: var(--font-display);
-  font-size: clamp(48px, 6vw, 96px);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--color-bone);
-}
-
-/* ---- PROJECTS LIST & CARDS ---- */
-
-.work__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5xl);
-}
-
-.work-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 30px;
   opacity: 0;
   transform: translateY(40px);
-  transition:
-    opacity var(--duration-slow) var(--ease-out),
-    transform var(--duration-slow) var(--ease-out);
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
 }
 
-.work-card.work-card--visible {
+.work.work--visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Base Image Frame */
-.work-card__image-container {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background-color: var(--color-image-surface);
-  border-radius: 0;
+.work-num {
+  font: 600 12px "Azeret Mono", monospace;
+  color: var(--muted);
 }
 
-.work-card__image {
+.work-num-cyan {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.work-body {
+  min-width: 0;
+}
+
+.work-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.work h2 {
+  font: 800 clamp(54px, 9vw, 140px) / 0.82 "Azeret Mono", monospace;
+  letter-spacing: -0.08em;
+  margin: 0;
+  text-transform: uppercase;
+  color: var(--fg);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.work:hover h2 {
+  color: var(--cyan);
+}
+
+.work-desc {
+  max-width: 300px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #c4c4c4;
+}
+
+.project-art {
+  margin-top: 32px;
+  min-height: 470px;
+  border: 1px solid #303030;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-art-img {
   width: 100%;
-  height: auto;
-  display: block;
+  height: 100%;
   object-fit: cover;
-  border-radius: 0;
+  display: block;
   filter: contrast(1.02) saturate(0.9);
   transition: transform var(--duration-slow) var(--ease-out), filter var(--duration-normal) var(--ease-out);
 }
 
-.work-card:hover .work-card__image {
+.work:hover .project-art-img {
   transform: scale(1.02);
   filter: contrast(1.08) saturate(1);
 }
 
-/* Base Typography */
-.work-card__num {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--color-voltage-cyan);
+.walyt {
+  background: var(--cyan);
+  color: var(--pink);
 }
 
-.work-card__title {
-  font-family: var(--font-display);
-  font-size: clamp(42px, 5vw, 84px);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--color-bone);
-  transition: color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+.sif {
+  background: #171717;
+  color: var(--fg);
 }
 
-.work-card:hover .work-card__title {
-  color: var(--color-voltage-cyan);
-}
-
-.work-card__tagline {
-  font-family: var(--font-mono);
-  font-size: var(--text-large);
-  font-weight: 300;
-  line-height: 1.3;
-  color: var(--color-bone);
-}
-
-.work-card__desc {
-  font-family: var(--font-mono);
-  font-size: var(--text-body);
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--color-muted);
-}
-
-.work-card__category {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.work-card__stack {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-bone);
-}
-
-.work-card__link {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-bone);
-  transition: color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
-}
-
-.work-card__link:hover {
-  color: var(--color-voltage-cyan);
-  transform: translateX(4px);
-}
-
-/* ============================================================
-   LAYOUT A — WIDE (FULL WIDTH EDITORIAL)
-   ============================================================ */
-
-.work-card__content--wide {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xl);
-  padding-bottom: var(--space-3xl);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.work-card__content--wide .work-card__header-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--space-xs);
-}
-
-.work-card__content--wide .work-card__top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.work-card__content--wide .work-card__footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2xl);
-  align-items: end;
-}
-
-.work-card__content--wide .work-card__bottom-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-sm);
-}
-
-/* ============================================================
-   LAYOUT B — OFFSET (MAGAZINE SPREAD)
-   ============================================================ */
-
-.work-card__content--offset {
-  display: grid;
-  grid-template-columns: 38% 58%;
-  gap: 4%;
-  align-items: center;
-  padding-bottom: var(--space-3xl);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.work-card__content--offset .work-card__info-col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.work-card__content--offset .work-card__meta-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: var(--space-xs);
-  padding-top: var(--space-md);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-/* ============================================================
-   LAYOUT C — ACCENT (CYAN / MAGENTA EDITORIAL PANEL)
-   ============================================================ */
-
-.work-card__content--accent {
+.project-art .mock {
+  width: 75%;
+  height: 72%;
+  border: 1px solid currentColor;
+  padding: 25px;
   position: relative;
-  background-color: var(--color-voltage-cyan);
-  color: var(--color-carbon);
-  padding: var(--space-2xl);
-  border-radius: 0;
 }
 
-.work-card__accent-banner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xl);
+.mock .bar {
+  height: 7px;
+  width: 45%;
+  background: currentColor;
+  margin-bottom: 40px;
 }
 
-.work-card__accent-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.work-card__num--accent {
-  color: var(--color-plasma-magenta);
-  font-size: var(--text-small);
-  font-weight: 700;
-}
-
-.work-card__category--accent {
-  color: var(--color-carbon);
-  font-weight: 600;
-}
-
-.work-card__title--accent {
-  color: var(--color-carbon);
-}
-
-.work-card:hover .work-card__title--accent {
-  color: var(--color-plasma-magenta);
-}
-
-.work-card__tagline--accent {
-  color: var(--color-carbon);
-  font-weight: 400;
-}
-
-.work-card__image-container--accent {
-  border: 2px solid var(--color-carbon);
-}
-
-.work-card__accent-footer {
+.mock .rows {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2xl);
-  align-items: end;
-  padding-top: var(--space-lg);
-  border-top: 1px solid rgba(10, 10, 10, 0.15);
+  gap: 12px;
 }
 
-.work-card__desc--accent {
-  color: var(--color-carbon);
+.mock .row {
+  height: 45px;
+  border: 1px solid currentColor;
+  opacity: 0.45;
 }
 
-.work-card__accent-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-sm);
+.art-label {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  font: 600 10px "Azeret Mono", monospace;
+  letter-spacing: 0.1em;
+  background: rgba(9, 9, 9, 0.75);
+  padding: 4px 8px;
+  color: var(--fg);
 }
 
-.work-card__stack--accent {
-  color: var(--color-carbon);
-  font-weight: 500;
-}
-
-.work-card__link--accent {
-  color: var(--color-plasma-magenta);
-  font-weight: 700;
-}
-
-.work-card__link--accent:hover {
-  color: var(--color-carbon);
-}
-
-/* ============================================================
-   RESPONSIVE DESIGN
-   ============================================================ */
-
-@media (max-width: 1024px) {
+@media (max-width: 850px) {
   .work {
-    padding: var(--space-4xl) var(--space-md);
-  }
-
-  .work-card__content--offset {
     grid-template-columns: 1fr;
-    gap: var(--space-xl);
+    gap: 12px;
   }
-
-  .work-card__content--wide .work-card__footer,
-  .work-card__accent-footer {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
+  .work-top {
+    display: block;
   }
-
-  .work-card__content--wide .work-card__bottom-meta,
-  .work-card__accent-meta {
-    align-items: flex-start;
+  .work-desc {
+    margin-top: 25px;
   }
-}
-
-@media (max-width: 768px) {
-  .work {
-    padding: var(--space-3xl) var(--space-md);
-  }
-
-  .work__list {
-    gap: var(--space-3xl);
-  }
-
-  .work-card__content--accent {
-    padding: var(--space-lg);
-  }
-
-  .work-card__tagline {
-    font-size: var(--text-body);
-  }
-
-  .work-card__desc {
-    font-size: var(--text-small);
+  .project-art {
+    min-height: 330px;
   }
 }

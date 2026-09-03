@@ -3,26 +3,8 @@ import './Hero.css'
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null)
-  const imageRef = useRef<HTMLDivElement>(null)
-  const headlineRef = useRef<HTMLDivElement>(null)
+  const portraitRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
-
-    /* --- Scroll parallax for portrait --- */
-    const handleScroll = () => {
-      if (!imageRef.current || !heroRef.current) return
-      const rect = heroRef.current.getBoundingClientRect()
-      const progress = Math.max(0, Math.min(1, -rect.top / rect.height))
-      imageRef.current.style.transform = `translateY(${progress * 60}px)`
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  /* --- Reveal animation on mount --- */
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) return
@@ -31,69 +13,52 @@ export default function Hero() {
       heroRef.current?.classList.add('hero--visible')
     }, 100)
 
-    return () => clearTimeout(timer)
+    const handleScroll = () => {
+      if (!portraitRef.current || !heroRef.current) return
+      const rect = heroRef.current.getBoundingClientRect()
+      if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+        const progress = Math.max(0, Math.min(1, -rect.top / rect.height))
+        portraitRef.current.style.transform = `translateY(${progress * 30}px)`
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [])
 
   return (
-    <section className="hero" id="hero" ref={heroRef} aria-label="Hero introduction">
-      <div className="hero__content">
-
-        {/* --- HEADLINE --- */}
-        <div className="hero__headline" ref={headlineRef}>
-          <div className="hero__line hero__line--1">
-            <span className="hero__word">I BUILD</span>
-          </div>
-          <div className="hero__line hero__line--2">
-            <span className="hero__word hero__word--indent">SOFTWARE</span>
-          </div>
-          <div className="hero__line hero__line--3">
-            <span className="hero__word">THAT SOLVES</span>
-          </div>
-          <div className="hero__line hero__line--4">
-            <span className="hero__word hero__word--indent">REAL PROBLEMS</span>
-            <span className="hero__period">.</span>
-          </div>
+    <section className="hero" ref={heroRef} aria-label="Hero introduction">
+      <div className="hero-left">
+        <div className="eyebrow mono">FULLSTACK DEVELOPER / SOFTWARE ENGINEER</div>
+        <h1>
+          <span className="hero-span hero-span--1">I BUILD</span>
+          <span className="hero-span hero-span--2 indent">SOFTWARE</span>
+          <span className="hero-span hero-span--3">THAT SOLVES</span>
+          <span className="hero-span hero-span--4 indent">REAL PROBLEMS.</span>
+        </h1>
+        <div className="hero-meta">
+          <div className="role">Fullstack Developer</div>
+          <div className="stackline mono">React · Next.js · Node.js · TypeScript · Python · AI</div>
         </div>
+      </div>
 
-        {/* --- PORTRAIT BLOCK --- */}
-        <div className="hero__portrait-block" ref={imageRef}>
-          <div className="hero__image-wrapper">
-            <img
-              src="/eduardo-portrait.jpg"
-              alt="Eduardo Viero — Editorial portrait photograph"
-              className="hero__image"
-              loading="eager"
-            />
-          </div>
-          <div className="hero__image-meta">
-            <span className="hero__meta-line">EDUARDO VIERO</span>
-            <span className="hero__meta-line">FULLSTACK DEVELOPER</span>
-            <span className="hero__meta-line hero__meta-line--muted">BRAZIL / 2026</span>
-          </div>
-        </div>
+      <div className="portrait" ref={portraitRef}>
+        <img
+          src="/eduardo-portrait.jpg"
+          alt="Eduardo Viero — Fullstack Developer"
+          className="portrait-img"
+        />
+        <div className="portrait-label mono">EDUARDO / 2026</div>
+      </div>
 
-        {/* --- METADATA --- */}
-        <div className="hero__metadata">
-          <div className="hero__role">
-            <span className="hero__role-title">Fullstack Developer</span>
-            <span className="hero__role-stack">React · Next · Node · TypeScript · Python</span>
-          </div>
-
-          <div className="hero__status">
-            <div className="hero__status-header">SYSTEM STATUS</div>
-            <div className="hero__status-line">
-              <span className="hero__status-dot"></span>
-              AVAILABLE FOR SELECTED OPPORTUNITIES
-            </div>
-          </div>
-        </div>
-
-        {/* --- SCROLL INDICATOR --- */}
-        <div className="hero__scroll">
-          <span className="hero__scroll-arrow">↓</span>
-          <span className="hero__scroll-text">SCROLL TO EXPLORE</span>
-        </div>
-
+      <div className="status mono">
+        <b>●</b> AVAILABLE FOR SELECTED OPPORTUNITIES
+      </div>
+      <div className="scroll mono">
+        <span className="scroll-arrow">↓</span> SCROLL TO EXPLORE
       </div>
     </section>
   )

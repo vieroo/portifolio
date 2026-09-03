@@ -1,89 +1,33 @@
-/* ============================================================
-   NAVIGATION
-   ============================================================ */
-
-.nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  padding: var(--space-md) var(--space-lg);
-  mix-blend-mode: difference;
-}
-
-.nav__inner {
+nav {
+  height: 88px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: var(--max-width);
-  margin: 0 auto;
+  font: 600 12px "Azeret Mono", monospace;
+  letter-spacing: 0.04em;
 }
 
-.nav__logo {
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-bone);
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.nav__logo:hover {
-  color: var(--color-voltage-cyan);
-}
-
-.nav__links {
+nav .links {
   display: flex;
-  gap: var(--space-lg);
+  gap: 28px;
 }
 
-.nav__link {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-bone);
-  transition: color var(--duration-fast) var(--ease-out);
-  position: relative;
+nav a {
+  transition: color 0.2s ease;
 }
 
-.nav__link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background-color: var(--color-voltage-cyan);
-  transition: width var(--duration-normal) var(--ease-out);
+nav a:hover {
+  color: var(--cyan);
 }
 
-.nav__link:hover {
-  color: var(--color-voltage-cyan);
-}
-
-.nav__link:hover::after {
-  width: 100%;
-}
-
-/* --- RESPONSIVE --- */
-@media (max-width: 768px) {
-  .nav {
-    padding: var(--space-sm) var(--space-md);
+@media (max-width: 850px) {
+  nav {
+    height: 72px;
   }
-
-  .nav__links {
-    gap: var(--space-md);
+  nav .links {
+    gap: 13px;
   }
-
-  .nav__link {
-    font-size: 11px;
-  }
-
-  .nav__logo {
-    font-size: var(--text-caption);
+  nav .links a:nth-child(2) {
+    display: none;
   }
 }
