@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Eduardo Viero — Fullstack Developer" />
+  <title>Eduardo Viero — Fullstack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#090909; --fg:#f4f4f0; --muted:#929292; --line:#2a2a2a;
+      --cyan:#1ef0e4; --pink:#e91e8c; --orange:#ff4a2f;
+      --pad:clamp(20px,4vw,64px);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .mono{font-family:"Azeret Mono",monospace}
+    .site{max-width:1500px;margin:auto;padding:0 var(--pad)}
+    nav{height:88px;display:flex;align-items:center;justify-content:space-between;font:600 12px "Azeret Mono",monospace;letter-spacing:.04em}
+    nav .links{display:flex;gap:28px}
+    nav a{transition:color .2s}
+    nav a:hover{color:var(--cyan)}
+    .hero{min-height:calc(100vh - 88px);position:relative;display:grid;grid-template-columns:1fr 330px;align-items:center;gap:5vw;padding:7vh 0 9vh;overflow:hidden}
+    .eyebrow{font:500 11px "Azeret Mono";color:var(--muted);margin-bottom:28px}
+    h1{font-size:clamp(58px,8.5vw,132px);line-height:.86;letter-spacing:-.065em;margin:0;font-weight:800;text-transform:uppercase;max-width:1000px}
+    h1 span{display:block}
+    h1 .indent{padding-left:7vw}
+    .hero-meta{margin-top:48px;display:flex;gap:34px;align-items:flex-end}
+    .role{font-size:17px;font-weight:600}
+    .stackline{font:500 11px "Azeret Mono";color:var(--muted);line-height:1.8}
+    .portrait{height:490px;position:relative;border:1px solid #353535;background:
+      radial-gradient(circle at 58% 32%, #777 0 5%, transparent 6%),
+      radial-gradient(ellipse at 58% 48%, #343434 0 19%, transparent 20%),
+      linear-gradient(145deg,#252525,#0e0e0e 62%);
+      filter:grayscale(1);
+    }
+    .portrait:before{content:"";position:absolute;inset:14% 20% 0;background:
+      radial-gradient(ellipse at 50% 19%,#b1b1b1 0 11%,transparent 11.5%),
+      radial-gradient(ellipse at 50% 44%,#777 0 22%,transparent 22.5%),
+      linear-gradient(90deg,transparent 25%,#454545 26% 74%,transparent 75%);
+      opacity:.6}
+    .portrait:after{content:"EDITORIAL PLACEHOLDER";position:absolute;left:14px;bottom:14px;font:500 9px "Azeret Mono";letter-spacing:.12em;color:#aaa}
+    .portrait-label{position:absolute;right:-12px;top:20px;writing-mode:vertical-rl;font:500 10px "Azeret Mono";color:var(--cyan);letter-spacing:.12em}
+    .status{position:absolute;left:0;bottom:24px;font:500 10px "Azeret Mono";color:var(--muted)}
+    .status b{color:var(--cyan)}
+    .scroll{position:absolute;right:0;bottom:28px;font:500 10px "Azeret Mono";color:var(--muted)}
+    section{padding:150px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:18px;margin-bottom:65px}
+    .section-title{font:700 clamp(34px,5vw,70px)/.9 "Azeret Mono";letter-spacing:-.06em}
+    .section-index{font:500 11px "Azeret Mono";color:var(--muted)}
+    .works{display:grid;gap:120px}
+    .work{display:grid;grid-template-columns:160px 1fr;gap:30px}
+    .work-num{font:600 12px "Azeret Mono";color:var(--muted)}
+    .work-body{min-width:0}
+    .work-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+    .work h2{font:800 clamp(54px,9vw,140px)/.82 "Azeret Mono";letter-spacing:-.08em;margin:0;text-transform:uppercase}
+    .work-desc{max-width:300px;font-size:16px;line-height:1.45;color:#c4c4c4}
+    .project-art{margin-top:32px;min-height:470px;border:1px solid #303030;display:grid;place-items:center;position:relative;overflow:hidden}
+    .walyt{background:var(--cyan);color:var(--pink)}
+    .sif{background:#171717;color:var(--fg)}
+    .project-art .mock{width:75%;height:72%;border:1px solid currentColor;padding:25px;position:relative}
+    .mock .bar{height:7px;width:45%;background:currentColor;margin-bottom:40px}
+    .mock .rows{display:grid;gap:12px}
+    .mock .row{height:45px;border:1px solid currentColor;opacity:.45}
+    .art-label{position:absolute;left:24px;bottom:20px;font:600 10px "Azeret Mono";letter-spacing:.1em}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:10vw}
+    .about-copy{font-size:clamp(30px,4vw,58px);line-height:1.02;letter-spacing:-.045em}
+    .facts{border-top:1px solid var(--line)}
+    .fact{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:17px 0;font:500 11px "Azeret Mono"}
+    .fact span:first-child{color:var(--muted)}
+    .stack{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+    .stack-col{padding:22px 18px 0 0;border-right:1px solid var(--line);min-height:250px}
+    .stack-col:last-child{border-right:0;padding-left:18px}
+    .stack-col h3{font:600 11px "Azeret Mono";color:var(--muted);margin:0 0 30px}
+    .stack-col p{font:600 23px;margin:8px 0}
+    .engineering{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:start}
+    .terminal{border:1px solid #333;padding:28px;font:500 13px/1.9 "Azeret Mono";min-height:270px}
+    .terminal .prompt{color:var(--cyan)}
+    .manifesto{font:800 clamp(50px,7vw,105px)/.88 "Azeret Mono";letter-spacing:-.07em}
+    .contact{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+    .contact h2{font:800 clamp(62px,10vw,150px)/.82 "Azeret Mono";letter-spacing:-.08em;margin:0 0 65px}
+    .contact-links{display:flex;gap:30px;flex-wrap:wrap;font:600 12px "Azeret Mono"}
+    .contact-links a:hover{color:var(--cyan)}
+    footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify-content:space-between;color:var(--muted);font:500 10px "Azeret Mono"}
+    @media(max-width:850px){
+      nav{height:72px} nav .links{gap:13px} nav .links a:nth-child(2){display:none}
+      .hero{grid-template-columns:1fr;min-height:auto;padding:10vh 0 80px}
+      h1{font-size:clamp(54px,15vw,100px)} h1 .indent{padding-left:9vw}
+      .portrait{height:390px;width:72%;margin-left:auto}
+      .hero-meta{display:block;margin-top:32px}.stackline{margin-top:10px}
+      .scroll{bottom:18px}
+      section{padding:100px 0}
+      .work{grid-template-columns:1fr;gap:12px}.work-top{display:block}.work-desc{margin-top:25px}
+      .project-art{min-height:330px}
+      .about,.engineering{grid-template-columns:1fr;gap:60px}
+      .stack{grid-template-columns:1fr 1fr}
+      .stack-col:nth-child(2){padding-left:18px;border-right:0}
+      .stack-col:nth-child(3){border-top:1px solid var(--line);padding-top:22px}
+      .stack-col:nth-child(4){border-top:1px solid var(--line);padding-top:22px}
+      footer{display:block;line-height:2}
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <nav>
+      <a href="#" class="mono">EDUARDO VIERO</a>
+      <div class="links"><a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow mono">FULLSTACK DEVELOPER / SOFTWARE ENGINEER</div>
+          <h1><span>I BUILD</span><span class="indent">SOFTWARE</span><span>THAT SOLVES</span><span class="indent">REAL PROBLEMS.</span></h1>
+          <div class="hero-meta">
+            <div class="role">Fullstack Developer</div>
+            <div class="stackline">React · Next.js · Node.js · TypeScript · Python</div>
+          </div>
+        </div>
+        <div class="portrait"><div class="portrait-label">EDUARDO / 2026</div></div>
+        <div class="status mono"><b>●</b> AVAILABLE FOR SELECTED OPPORTUNITIES</div>
+        <div class="scroll mono">↓ SCROLL TO EXPLORE</div>
+      </section>
+
+      <section id="work">
+        <div class="section-head"><div class="section-title">SELECTED WORK</div><div class="section-index">02 / 04</div></div>
+        <div class="works">
+          <article class="work">
+            <div class="work-num">01 / WALYT</div>
+            <div class="work-body">
+              <div class="work-top"><h2>WALYT</h2><div class="work-desc">Personal finance, without the friction.<br><br>Finance / AI / SaaS</div></div>
+              <div class="project-art walyt"><div class="mock"><div class="bar"></div><div class="rows"><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div></div></div><div class="art-label">PRODUCT INTERFACE / PLACEHOLDER</div></div>
+            </div>
+          </article>
+          <article class="work">
+            <div class="work-num">02 / SIF</div>
+            <div class="work-body">
+              <div class="work-top"><h2>SIF</h2><div class="work-desc">Enterprise software for complex operations.<br><br>Enterprise / SaaS</div></div>
+              <div class="project-art sif"><div class="mock"><div class="bar"></div><div class="rows"><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div></div></div><div class="art-label">SYSTEM INTERFACE / PLACEHOLDER</div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-head"><div class="section-title">ABOUT</div><div class="section-index">03 / 04</div></div>
+        <div class="about">
+          <div class="about-copy">Fullstack developer focused on building products, APIs and systems that solve real-world problems.</div>
+          <div class="facts">
+            <div class="fact"><span>BASED IN</span><span>JOINVILLE, BRAZIL</span></div>
+            <div class="fact"><span>FOCUS</span><span>FULLSTACK DEVELOPMENT</span></div>
+            <div class="fact"><span>EXPERIENCE</span><span>3+ YEARS</span></div>
+            <div class="fact"><span>CURRENTLY</span><span>BUILDING / LEARNING / SHIPPING</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head"><div class="section-title">STACK</div><div class="section-index">04 / 04</div></div>
+        <div class="stack">
+          <div class="stack-col"><h3>FRONTEND</h3><p>React</p><p>Next.js</p><p>TypeScript</p></div>
+          <div class="stack-col"><h3>BACKEND</h3><p>Node.js</p><p>Python</p><p>FastAPI</p></div>
+          <div class="stack-col"><h3>DATA</h3><p>PostgreSQL</p><p>Prisma</p><p>Drizzle</p></div>
+          <div class="stack-col"><h3>INFRASTRUCTURE</h3><p>Docker</p><p>AWS</p><p>Git</p></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="engineering">
+          <div class="manifesto">SOFTWARE<br>SHOULD FEEL<br>SIMPLE.</div>
+          <div class="terminal"><div><span class="prompt">$</span> ./eduardo</div><br><div>&gt; building products...</div><div>&gt; designing APIs...</div><div>&gt; automating workflows...</div><div>&gt; learning AI...</div><div>&gt; shipping software...</div><br><div>status: <span class="prompt">available</span></div></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="section-index mono">CONTACT / 2026</div>
+        <h2>LET'S BUILD<br>SOMETHING.</h2>
+        <div class="contact-links"><a href="mailto:hello@example.com">EMAIL ↗</a><a href="#">GITHUB ↗</a><a href="#">LINKEDIN ↗</a></div>
+      </section>
+    </main>
+
+    <footer><span>© 2026 EDUARDO VIERO</span><span>FULLSTACK DEVELOPER / BRAZIL</span></footer>
+  </div>
+</body>
+</html>
