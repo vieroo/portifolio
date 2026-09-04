@@ -32,7 +32,7 @@ export default function Hero() {
   return (
     <section className="hero" ref={heroRef} aria-label="Hero introduction">
       <div className="hero-left">
-        <div className="eyebrow mono">FULLSTACK DEVELOPER / SOFTWARE ENGINEER</div>
+        <div className="eyebrow mono">FULLSTACK DEVELOPER / <span className="eyebrow-highlight">SOFTWARE ENGINEER</span></div>
         <h1>
           <span className="hero-span hero-span--1">I BUILD</span>
           <span className="hero-span hero-span--2 indent">SOFTWARE</span>

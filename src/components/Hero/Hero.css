@@ -32,6 +32,13 @@
   transform: translateY(0);
 }
 
+.eyebrow-highlight {
+  background: var(--cyan);
+  color: #0A0A0A;
+  padding: 2px 6px;
+  font-weight: 700;
+}
+
 h1 {
   font-size: clamp(58px, 8.5vw, 132px);
   line-height: 0.86;
