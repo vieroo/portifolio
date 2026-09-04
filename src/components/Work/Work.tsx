@@ -21,7 +21,7 @@ const projects: Project[] = [
     tags: 'Finance / AI / SaaS',
     artClass: 'walyt',
     artLabel: 'PRODUCT INTERFACE / WALYT',
-    imageSrc: '/walyt.jpg',
+    imageSrc: '/walyt.png',
   },
   {
     num: '02',
