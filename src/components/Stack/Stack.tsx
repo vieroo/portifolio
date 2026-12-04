@@ -7,10 +7,10 @@ interface StackGroup {
 }
 
 const stackData: StackGroup[] = [
-  { category: 'FRONTEND', items: ['React', 'Next.js', 'TypeScript'] },
-  { category: 'BACKEND', items: ['Node.js', 'Python', 'FastAPI'] },
-  { category: 'DATA', items: ['PostgreSQL', 'Prisma', 'Drizzle'] },
-  { category: 'INFRASTRUCTURE', items: ['Docker', 'AWS', 'Git'] },
+  { category: 'FRONTEND', items: ['React', 'Next.js', 'TypeScript', 'Vite'] },
+  { category: 'BACKEND', items: ['Node.js', 'Fastify', 'Python', 'Flask', 'Java', 'Spring Boot', 'OpenAI API'] },
+  { category: 'DATA', items: ['PostgreSQL', 'SQL', 'Supabase', 'Prisma', 'Drizzle'] },
+  { category: 'TESTING & DEVOPS', items: ['pytest', 'Jenkins', 'Docker', 'Vercel', 'Git', 'BotCity (RPA)'] },
 ]
 
 export default function Stack() {
@@ -39,7 +39,7 @@ export default function Stack() {
     <section id="stack" ref={sectionRef}>
       <div className="section-head">
         <div className="section-title">STACK</div>
-        <div className="section-index mono">04 / 04</div>
+        <div className="section-index mono">05 / 05</div>
       </div>
       <div className="stack">
         {stackData.map((group) => (

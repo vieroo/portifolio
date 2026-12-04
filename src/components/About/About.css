@@ -46,3 +46,6 @@ section.about--visible .about {
     gap: 60px;
   }
 }
+
+.fact { gap: 20px; }
+.fact span:last-child { text-align: right; }

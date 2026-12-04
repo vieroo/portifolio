@@ -27,11 +27,11 @@ export default function About() {
     <section id="about" ref={sectionRef}>
       <div className="section-head">
         <div className="section-title">ABOUT</div>
-        <div className="section-index mono">03 / 04</div>
+        <div className="section-index mono">03 / 05</div>
       </div>
       <div className="about">
         <div className="about-copy">
-          Fullstack developer focused on building products, APIs and systems that solve real-world problems.
+          Fullstack developer building financial automation and internal systems for high-volume logistics — and products of my own on the side.
         </div>
         <div className="facts">
           <div className="fact">
@@ -40,11 +40,19 @@ export default function About() {
           </div>
           <div className="fact">
             <span>FOCUS</span>
-            <span>FULLSTACK DEVELOPMENT</span>
+            <span>FULLSTACK · BACKEND · AUTOMATION</span>
           </div>
           <div className="fact">
             <span>EXPERIENCE</span>
             <span>3+ YEARS</span>
+          </div>
+          <div className="fact">
+            <span>EDUCATION</span>
+            <span>SYSTEMS ANALYSIS & DEV. — UNINTER, 2026</span>
+          </div>
+          <div className="fact">
+            <span>LANGUAGES</span>
+            <span>PORTUGUESE · ENGLISH (ADVANCED)</span>
           </div>
           <div className="fact">
             <span>CURRENTLY</span>

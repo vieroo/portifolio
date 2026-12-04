@@ -41,7 +41,7 @@ export default function Engineering() {
           <div>&gt; building products...</div>
           <div>&gt; designing APIs...</div>
           <div>&gt; automating workflows...</div>
-          <div>&gt; learning AI...</div>
+          <div>&gt; integrating AI...</div>
           <div>&gt; shipping software...</div>
           <br />
           <div>
