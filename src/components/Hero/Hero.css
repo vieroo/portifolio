@@ -41,7 +41,7 @@
 }
 
 h1 {
-  font-size: clamp(58px, 8.5vw, 132px);
+  font-size: clamp(64px, 10.5vw, 168px);
   line-height: 0.86;
   letter-spacing: -0.065em;
   margin: 0;
@@ -87,10 +87,8 @@ h1 {
 }
 
 .hero-meta {
-  margin-top: 48px;
-  display: flex;
-  gap: 34px;
-  align-items: flex-end;
+  margin-top: 44px;
+  max-width: 560px;
   opacity: 0;
   transform: translateY(15px);
   transition: opacity var(--duration-normal) var(--ease-out) 0.6s, transform var(--duration-normal) var(--ease-out) 0.6s;
@@ -101,10 +99,12 @@ h1 {
   transform: translateY(0);
 }
 
-.role {
-  font-size: 17px;
-  font-weight: 600;
+.hero-tagline {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.4;
+  font-weight: 500;
   font-family: var(--font-sans);
+  margin: 0 0 18px;
 }
 
 .stackline {
@@ -211,7 +211,7 @@ h1 {
   }
 
   h1 {
-    font-size: clamp(54px, 15vw, 100px);
+    font-size: clamp(64px, 20vw, 120px);
   }
 
   h1 .indent {
@@ -225,12 +225,7 @@ h1 {
   }
 
   .hero-meta {
-    display: block;
-    margin-top: 32px;
-  }
-
-  .stackline {
-    margin-top: 10px;
+    margin-top: 28px;
   }
 
   .scroll {

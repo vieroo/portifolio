@@ -34,14 +34,14 @@ export default function Hero() {
       <div className="hero-left">
         <div className="eyebrow mono">FULLSTACK DEVELOPER / <span className="eyebrow-highlight">SOFTWARE ENGINEER</span></div>
         <h1>
-          <span className="hero-span hero-span--1">I BUILD</span>
-          <span className="hero-span hero-span--2 indent">SOFTWARE</span>
-          <span className="hero-span hero-span--3">THAT SOLVES</span>
-          <span className="hero-span hero-span--4 indent">REAL PROBLEMS.</span>
+          <span className="hero-span hero-span--1">EDUARDO</span>
+          <span className="hero-span hero-span--2 indent">VIERO</span>
         </h1>
         <div className="hero-meta">
-          <div className="role">Fullstack Software Engineer</div>
-          <div className="stackline mono">React · Next.js · Node.js · TypeScript · Python · AI</div>
+          <p className="hero-tagline">
+            Building web platforms, APIs and integrations — from requirements to production.
+          </p>
+          <div className="stackline mono">React · Next.js · Node.js · TypeScript · Python · PostgreSQL</div>
         </div>
       </div>
 
