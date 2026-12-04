@@ -31,7 +31,7 @@ export default function About() {
       </div>
       <div className="about">
         <div className="about-copy">
-          Fullstack developer building financial automation and internal systems for high-volume logistics — and products of my own on the side.
+          Software engineer building web platforms, APIs and integrations end to end — core systems for high-volume logistics at work, and products of my own on the side.
         </div>
         <div className="facts">
           <div className="fact">
@@ -40,7 +40,7 @@ export default function About() {
           </div>
           <div className="fact">
             <span>FOCUS</span>
-            <span>FULLSTACK · BACKEND · AUTOMATION</span>
+            <span>FULLSTACK · BACKEND · APIs</span>
           </div>
           <div className="fact">
             <span>EXPERIENCE</span>

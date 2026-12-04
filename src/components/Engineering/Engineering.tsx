@@ -40,7 +40,7 @@ export default function Engineering() {
           <br />
           <div>&gt; building products...</div>
           <div>&gt; designing APIs...</div>
-          <div>&gt; automating workflows...</div>
+          <div>&gt; integrating systems...</div>
           <div>&gt; integrating AI...</div>
           <div>&gt; shipping software...</div>
           <br />

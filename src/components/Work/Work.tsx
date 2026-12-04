@@ -38,9 +38,16 @@ const moreWork: MoreWork[] = [
   {
     name: 'Freight Payment Module',
     context: 'Alfa Transportes · In production',
-    desc: 'Groups trips by vehicle and owner into freight contracts (carta-frete), calculates payment and income tax for individual contractors, generates the document and hands it to the TMS. New trips are picked up from a database-backed queue, and daily reports let the finance team validate and track every payment.',
+    desc: 'Backend service integrated with the TMS: groups trips by vehicle and owner into freight contracts (carta-frete), calculates payment and income tax for individual contractors and generates the contract document. Work is pulled from a database-backed queue in a containerized worker, with daily reports for validation.',
     stack: 'Python · PostgreSQL · SQL · Docker',
     impact: '~12,500 trips → ~700 contracts / month · runs every 10 min',
+  },
+  {
+    name: 'Project Management Platform',
+    context: 'Freelance client',
+    impact: '34-table data model · 27 API route modules',
+    desc: 'Complete operations platform: projects managed through stages, file attachments, PDF generation, trip logistics (lodging, tickets, vehicles), a shared calendar and a planner for team demands — backed by a REST API with JWT auth and role- and permission-based access control.',
+    stack: 'Next.js · TypeScript · Fastify · Drizzle · PostgreSQL · Zod · S3',
   },
   {
     name: 'Raízes do Nordeste API',
@@ -50,13 +57,6 @@ const moreWork: MoreWork[] = [
     href: 'https://github.com/vieroo/projeto-back-end',
   },
   {
-    name: 'Fiscal Document Automation',
-    context: 'Alfa Transportes',
-    desc: 'Invoice (XML) ingestion that extracts and structures fiscal and product data, plus RPA bots that upload documents to external systems.',
-    stack: 'Python · BotCity · SQL',
-    impact: '~3,000 invoices / day · ~400 receipts uploaded / day',
-  },
-  {
     name: 'AI-Generated KPI Reports',
     context: 'Alfa Transportes · Prototype',
     desc: 'A bot opens the Power BI dashboards, captures the previous day\'s charts, has the OpenAI API turn them into a KPI analysis and sends it to managers on WhatsApp. Built and validated end to end; paused when I moved to another project.',
@@ -64,11 +64,11 @@ const moreWork: MoreWork[] = [
     impact: 'Daily · previous-day KPIs, already analyzed',
   },
   {
-    name: 'Project Management Platform',
-    context: 'Freelance client',
-    impact: '34-table data model · 27 API route modules',
-    desc: 'Complete operations platform: projects managed through stages, file attachments, PDF generation, trip logistics (lodging, tickets, vehicles), a shared calendar and a planner for team demands — backed by a REST API with JWT auth and role- and permission-based access control.',
-    stack: 'Next.js · TypeScript · Fastify · Drizzle · PostgreSQL · Zod · S3',
+    name: 'Fiscal Document Processing',
+    context: 'Alfa Transportes',
+    desc: 'Invoice (XML) ingestion that extracts and structures fiscal and product data, plus RPA bots that upload documents to external systems.',
+    stack: 'Python · BotCity · SQL',
+    impact: '~3,000 invoices / day · ~400 receipts uploaded / day',
   },
 ]
 

@@ -40,7 +40,7 @@ export default function Hero() {
           <span className="hero-span hero-span--4 indent">REAL PROBLEMS.</span>
         </h1>
         <div className="hero-meta">
-          <div className="role">Fullstack Developer</div>
+          <div className="role">Fullstack Software Engineer</div>
           <div className="stackline mono">React · Next.js · Node.js · TypeScript · Python · AI</div>
         </div>
       </div>
@@ -48,7 +48,7 @@ export default function Hero() {
       <div className="portrait" ref={portraitRef}>
         <img
           src="/eduardo-portrait.jpg"
-          alt="Eduardo Viero — Fullstack Developer"
+          alt="Eduardo Viero — Fullstack Software Engineer"
           className="portrait-img"
         />
         <div className="portrait-label mono">EDUARDO / 2026</div>

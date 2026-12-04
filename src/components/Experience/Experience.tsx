@@ -17,10 +17,10 @@ const roles: Role[] = [
     current: true,
     points: [
       'Owning TMS features end to end — requirements with business teams, technical design, implementation and testing.',
-      'Building Python tools and Flask REST APIs that automate complex financial calculations inside the internal ecosystem.',
-      'Integrating the OpenAI API into internal programs for text extraction, and building a working prototype of daily AI-generated KPI reports sent over WhatsApp.',
+      'Designing and building backend services and Flask REST APIs for the internal ecosystem, encoding complex business and financial rules.',
+      'Optimizing PostgreSQL queries and data models to keep systems fast on high-volume logistics data.',
       'Testing with pytest and shipping through a CI/CD pipeline — Git webhooks triggering Jenkins builds.',
-      'Optimizing PostgreSQL queries to keep systems fast on high-volume logistics data, and leading process improvements through automation.',
+      'Integrating the OpenAI API into internal software for text extraction, and prototyping AI-generated KPI reports.',
     ],
   },
   {
